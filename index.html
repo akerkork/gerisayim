@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türkiye'ye Dönüş</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #b92b27, #1565C0); /* Kırmızı-Mavi geçiş */
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        #timer {
+            display: flex;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+        .time-box { display: flex; flex-direction: column; align-items: center; min-width: 70px; }
+        .number { font-size: 3.5rem; font-weight: bold; }
+        .label { font-size: 1rem; text-transform: uppercase; margin-top: 5px; }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            #timer { gap: 10px; padding: 15px; flex-wrap: wrap; justify-content: center;}
+            .number { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Türkiye'ye Gelmeme Kalan Süre:</h1>
+
+    <div id="timer">
+        <div class="time-box"><span class="number" id="gun">00</span><span class="label">Gün</span></div>
+        <div class="time-box"><span class="number" id="saat">00</span><span class="label">Saat</span></div>
+        <div class="time-box"><span class="number" id="dakika">00</span><span class="label">Dk</span></div>
+        <div class="time-box"><span class="number" id="saniye">00</span><span class="label">Sn</span></div>
+    </div>
+
+    <script>
+        const hedefTarih = new Date("December 23, 2025 13:00:00").getTime();
+
+        const x = setInterval(function() {
+            const simdi = new Date().getTime();
+            const fark = hedefTarih - simdi;
+
+            if (fark < 0) {
+                clearInterval(x);
+                document.getElementById("timer").innerHTML = "<div class='number'>TÜRKİYE'DESİN!</div>";
+                return;
+            }
+
+            const gun = Math.floor(fark / (1000 * 60 * 60 * 24));
+            const saat = Math.floor((fark % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const dakika = Math.floor((fark % (1000 * 60 * 60)) / (1000 * 60));
+            const saniye = Math.floor((fark % (1000 * 60)) / 1000);
+
+            document.getElementById("gun").innerText = gun;
+            document.getElementById("saat").innerText = saat < 10 ? "0" + saat : saat;
+            document.getElementById("dakika").innerText = dakika < 10 ? "0" + dakika : dakika;
+            document.getElementById("saniye").innerText = saniye < 10 ? "0" + saniye : saniye;
+        }, 1000);
+    </script>
+</body>
+</html>
